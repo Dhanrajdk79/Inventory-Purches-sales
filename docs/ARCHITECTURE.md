@@ -6,7 +6,7 @@ This document explains how the system is built and why: the components, the data
 
 ```mermaid
 flowchart LR
-    U[Browser] -->|HTTPS| FE[React SPA<br/>Vite build on Vercel]
+    U[Browser] -->|HTTPS| FE[React SPA<br/>Vite build on GitHub Pages]
     FE -->|REST + JWT| API[NestJS API<br/>Render]
     API -->|Prisma| DB[(PostgreSQL<br/>Neon)]
 ```

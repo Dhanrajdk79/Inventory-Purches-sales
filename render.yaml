@@ -1,0 +1,22 @@
+# Render Blueprint for the API (Dashboard → New → Blueprint → this repository).
+# Render asks for the values marked "sync: false" when the Blueprint is created.
+services:
+  - type: web
+    name: stockmaster-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
+    # Applies any new migrations (never drops data), then starts the API.
+    startCommand: npx prisma migrate deploy && npm run start:prod
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false # the Neon connection string
+      - key: CORS_ORIGIN
+        sync: false # https://<your-github-username>.github.io
+      - key: JWT_SECRET
+        generateValue: true

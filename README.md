@@ -6,8 +6,8 @@ A web application for a small business to manage products, stock, purchase order
 
 | | |
 |---|---|
-| **Live app** | _add the frontend URL after deployment_ |
-| **API** | _add the backend URL after deployment_ (health check: `/health`) |
+| **Live app** | _add after deployment: `https://<user>.github.io/<repo>/`_ (GitHub Pages) |
+| **API** | _add after deployment: `https://<your-api>.onrender.com`_ (Render; health check: `/health`; the free plan sleeps, so the first request can take up to a minute) |
 | **Walkthrough video** | _add link_ |
 | **Demo logins** | see [Demo accounts](#demo-accounts) |
 
@@ -83,6 +83,7 @@ The design is explained in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | Backend | NestJS, TypeScript, Prisma ORM, class-validator, Passport JWT, @nestjs/throttler |
 | Database | PostgreSQL (14 or newer; developed on 17) |
 | Tests | Jest (unit tests, and end-to-end tests against a real PostgreSQL test database), Supertest |
+| Hosting | GitHub Pages (frontend, via GitHub Actions), Render (API, `render.yaml`), Neon (PostgreSQL) |
 
 ## Quick start (local)
 
@@ -146,7 +147,8 @@ All names and contact details are fictitious.
 
 | Variable | Description |
 |---|---|
-| `VITE_API_URL` | Base URL of the API (default `http://localhost:3000`) |
+| `VITE_API_URL` | Base URL of the API (default `http://localhost:3000`). For GitHub Pages it is set as a repository **variable**; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| `BASE_PATH` | Folder the app is served from (default `/`). The Pages workflow sets it to `/<repo>/` |
 
 ## Scripts
 
@@ -193,6 +195,8 @@ frontend/
     components/              layout (sidebar) and shared UI (modal, dialogs)
     context/ routes/ utils/  login state, route guards, formatting and error helpers
 docs/                        architecture, API, testing, deployment, user guide
+.github/workflows/           GitHub Pages deploy of the frontend
+render.yaml                  Render Blueprint for the API
 postman/                     Postman collection for the API
 ```
 
@@ -203,7 +207,7 @@ postman/                     Postman collection for the API
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, data model (ER diagram), stock ledger, concurrency, integrity rules, roles |
 | [docs/API.md](docs/API.md) | Every endpoint, with roles, parameters and examples |
 | [docs/TESTING.md](docs/TESTING.md) | How to run the tests, test scenarios and results |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Deploying to Neon (database), Render (API) and Vercel (frontend) |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Deploying to Neon (database), Render (API) and GitHub Pages (frontend) |
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | Using the app, role by role, with a walkthrough script |
 | [postman/](postman/) | Postman collection with an automatic login |
 

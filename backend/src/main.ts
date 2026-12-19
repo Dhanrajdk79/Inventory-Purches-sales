@@ -5,9 +5,9 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Allowed frontend origins, comma separated (e.g. the Vercel URL in
-  // production). When not set, any localhost port is allowed, because Vite
-  // moves to 5174, 5175... when 5173 is already taken.
+  // Allowed frontend origins, comma separated (in production the frontend's
+  // origin, e.g. https://<user>.github.io). When not set, any localhost port
+  // is allowed, because Vite moves to 5174, 5175... when 5173 is taken.
   const configured = (process.env.CORS_ORIGIN ?? '')
     .split(',')
     .map((origin) => origin.trim())

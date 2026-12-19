@@ -35,8 +35,10 @@ api.interceptors.response.use(
       localStorage.getItem('accessToken')
     ) {
       localStorage.removeItem('accessToken');
-      if (window.location.pathname !== '/login') {
-        window.location.assign('/login');
+      // BASE_URL is "/" locally and "/<repo>/" on GitHub Pages.
+      const loginPath = `${import.meta.env.BASE_URL}login`;
+      if (window.location.pathname !== loginPath) {
+        window.location.assign(loginPath);
       }
     }
     return Promise.reject(error);

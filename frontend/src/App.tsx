@@ -27,7 +27,8 @@ function PageLoading() {
 function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      {/* basename: "/" locally, "/<repo>/" on GitHub Pages */}
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Suspense fallback={<PageLoading />}>
           <Routes>
             {/* Public route */}

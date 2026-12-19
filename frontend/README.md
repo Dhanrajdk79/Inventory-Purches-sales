@@ -27,6 +27,6 @@ Layout of `src/`:
 | `utils/` | Formatting, API error messages, role checks |
 | `services/api.ts` | Axios instance: adds the token and signs out on `401` |
 
-`vercel.json` sends every path to `index.html` so deep links work on Vercel. See [Deployment](../docs/DEPLOYMENT.md).
+In production the app is published to GitHub Pages by `.github/workflows/deploy-frontend.yml`. The workflow builds with `BASE_PATH=/<repo>/`, which `vite.config.ts` and the router both use, and copies `index.html` to `404.html` so deep links work. See [Deployment](../docs/DEPLOYMENT.md).
 
 The user guide with screenshots is [docs/USER_GUIDE.md](../docs/USER_GUIDE.md).
