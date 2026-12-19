@@ -1,0 +1,17 @@
+node_modules
+
+# Build output and test coverage
+dist
+coverage
+*.tsbuildinfo
+
+# Keep environment variables out of version control
+.env
+.env.*
+!.env.example
+
+/generated/prisma
+
+# Logs and OS files
+*.log
+.DS_Store
