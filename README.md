@@ -6,8 +6,8 @@ A web application for a small business to manage products, stock, purchase order
 
 | | |
 |---|---|
-| **Live app** | _add after deployment: `https://<user>.github.io/<repo>/`_ (GitHub Pages) |
-| **API** | _add after deployment: `https://<your-api>.onrender.com`_ (Render; health check: `/health`; the free plan sleeps, so the first request can take up to a minute) |
+| **Live app** | https://dhanrajdk79.github.io/Inventory-Purches-sales/ (GitHub Pages) |
+| **API** | https://stockmaster-api-ynju.onrender.com (Render; health check: [`/health`](https://stockmaster-api-ynju.onrender.com/health)). The free plan sleeps when idle, so the first request can take up to a minute. |
 | **Walkthrough video** | _add link_ |
 | **Demo logins** | see [Demo accounts](#demo-accounts) |
 
