@@ -32,7 +32,7 @@ In the examples below, replace:
 
 ## 2. Database (Neon)
 
-1. Sign up at [neon.tech](https://neon.tech) (you can sign in with GitHub) and create a project. Choose PostgreSQL 17 and **AWS US East 1 (N. Virginia)**, which matches `region: virginia` in `render.yaml`. If you pick another region, change `region` in `render.yaml` to the closest Render region.
+1. Sign up at [neon.tech](https://neon.tech) (you can sign in with GitHub) and create a project. Choose PostgreSQL 17 and a region close to the Render region in `render.yaml` (`oregon`: choose *AWS US West 2 (Oregon)*). Any region works; a closer one is faster. Set `region` in `render.yaml` before the first deploy, because Render cannot move a service later.
 2. On the project dashboard click **Connect** and copy the connection string. It looks like:
    ```
    postgresql://USER:PASSWORD@ep-xxxx.us-east-2.aws.neon.tech/neondb?sslmode=require

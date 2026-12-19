@@ -5,7 +5,9 @@ services:
     name: stockmaster-api
     runtime: node
     plan: free
-    region: virginia # same AWS region as the Neon database (us-east-1)
+    # Render default. A service cannot change region after it is created;
+    # for the lowest latency create it in the region nearest the database.
+    region: oregon
     rootDir: backend
     buildCommand: npm ci --include=dev && npx prisma generate && npm run build
     # Applies any new migrations (never drops data), then starts the API.
