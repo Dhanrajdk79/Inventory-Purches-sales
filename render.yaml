@@ -5,6 +5,7 @@ services:
     name: stockmaster-api
     runtime: node
     plan: free
+    region: virginia # same AWS region as the Neon database (us-east-1)
     rootDir: backend
     buildCommand: npm ci --include=dev && npx prisma generate && npm run build
     # Applies any new migrations (never drops data), then starts the API.
